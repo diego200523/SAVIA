@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202536">
+  <title>SAVIA · Aula virtual</title>
+  <link rel="icon" href="{{ url_for('static', filename='book.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='savia.css') }}">
+  <script type="module" src="{{ url_for('static', filename='savia.js') }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div id="workspace">
+    <aside id="sidebar" class="sidebar" hidden>
+      <a class="brand" href="/" aria-label="SAVIA, inicio">
+        <img src="{{ url_for('static', filename='book.svg') }}" alt="">
+        <span class="brand-name">SAVIA</span>
+        <span class="brand-subtitle">Aula virtual</span>
+      </a>
+      <nav id="navigation" aria-label="Secciones de SAVIA"></nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="top" id="topbar" hidden>
+        <button type="button" id="menu-toggle" class="icon-button" aria-label="Abrir menú" aria-controls="navigation" aria-expanded="false"></button>
+        <span class="today" id="today"></span>
+        <button type="button" id="identity" class="identity" aria-label="Abrir mi perfil"></button>
+      </header>
+      <p id="status" role="status" aria-live="polite" hidden></p>
+      <div id="view"></div>
+    </main>
+  </div>
+  <template id="sign-in">
+    <section class="login">
+      <div class="login-visual">
+        <div><h2>Bienvenido a SAVIA</h2><p>Tu espacio de aprendizaje universitario.</p></div>
+      </div>
+      <div class="login-panel">
+        <div class="login-content">
+          <div class="brand login-brand">
+            <img src="{{ url_for('static', filename='book.svg') }}" alt="">
+            <span class="brand-name">SAVIA</span>
+            <span class="brand-subtitle">Aula virtual</span>
+          </div>
+          <h1>Iniciar sesión</h1>
+          <p class="muted">Accede a tu aula virtual con tu cuenta institucional.</p>
+          <form class="login-form">
+            <label>Correo institucional
+              <input name="email" type="email" autocomplete="username" placeholder="nombre@institucion.edu" required>
+            </label>
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <span class="password-field">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+                <button type="button" class="icon-button password-toggle" aria-label="Mostrar contraseña" aria-pressed="false"></button>
+              </span>
+            </div>
+            <button type="submit">Iniciar sesión</button>
+          </form>
+          <button type="button" class="text-button" id="recover-access">¿Olvidaste tu contraseña?</button>
+          <p class="login-note">¿Necesitas ayuda para acceder? Contacta a Administración Académica.</p>
+        </div>
+      </div>
+    </section>
+  </template>
+</body>
+</html>
