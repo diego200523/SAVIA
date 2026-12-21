@@ -1,0 +1,6 @@
+Flask>=3.1,<4
+pyodbc>=5.2,<6
+waitress>=3,<4
+cryptography>=50,<51
+qrcode>=8.2,<9
+pikepdf>=10.18.5,<11

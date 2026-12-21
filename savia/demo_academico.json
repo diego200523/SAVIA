@@ -1,0 +1,969 @@
+[
+  {
+    "code": "ING-401",
+    "existing": true,
+    "title": "Arquitectura Web Segura",
+    "category": "Seguridad del Software",
+    "description": "Diseño y revisión de aplicaciones web con controles de acceso y registro de seguridad.",
+    "modules": [
+      [
+        "Módulo complementario: Diseño de autorización",
+        "Aplicar autorizaciones verificables y documentar los permisos por recurso.",
+        [
+          [
+            "Permisos por recurso y responsabilidad",
+            "Una aplicación académica distingue el rol de la persona y los recursos que puede consultar. Una matrícula activa autoriza al estudiante a consultar una asignatura; comprobar únicamente que existe una sesión no basta para devolver las entregas de todas las personas. En el servidor se verifica la identidad, el rol, la relación con el curso y la operación solicitada. Una matriz establece quién puede leer, crear, calificar y administrar.\n\nEjemplo: una docente tiene permiso para calificar una entrega de su asignatura. Una segunda docente no asignada recibe una respuesta de acceso denegado aunque conozca su identificador.\n\nEjercicio: diseña una matriz de cuatro roles y cuatro operaciones, y señala qué verificaciones debe realizar el servidor."
+          ],
+          [
+            "Revisión defensiva de una API",
+            "Comienza una revisión anotando los endpoints, los datos que reciben, sus respuestas y los permisos necesarios. Comprueba entradas válidas, entradas vacías, identificadores de otros cursos y operaciones repetidas. Registra la salida esperada y la observada. Las pruebas deben ejecutarse en un ambiente autorizado con datos ficticios.\n\nEjemplo: para consultar las calificaciones de un curso, prepara una cuenta matriculada y otra ajena. La primera puede obtener sus resultados y la segunda no debe recibir información académica del curso.\n\nEjercicio: escribe cinco escenarios de prueba con precondición, solicitud y resultado esperado."
+          ]
+        ]
+      ],
+      [
+        "Módulo complementario: Calidad y respuesta a incidentes",
+        "Documentar pruebas, alertas y recuperación de aplicaciones.",
+        [
+          [
+            "Trazabilidad de incidentes registrados",
+            "Una bitácora de seguridad registra quién realizó una operación, cuándo ocurrió, qué recurso afectó y su resultado. Conviene mantener registros estructurados, con un identificador de correlación, y restringir quién puede consultarlos. Los valores secretos, contraseñas y códigos de acceso no pertenecen a los registros.\n\nUn reporte de incidente debe distinguir hechos observados, impacto comprobado y acciones realizadas. Las alertas agregadas ayudan a priorizar una revisión.\n\nEjercicio: elabora una plantilla de registro para cambios de rol y revocaciones de sesión."
+          ],
+          [
+            "Plan de recuperación de una plataforma académica",
+            "La recuperación comienza con un inventario de datos y sus dependencias. Un ensayo debe restaurar una copia en un ambiente separado, verificar las relaciones entre tablas y revisar archivos o registros de muestra. Define objetivos de recuperación, responsables y criterios de aceptación antes de ejecutar una restauración.\n\nEjemplo: verificar que el número de matrículas y notas coincida con el respaldo, y que los recursos de una asignatura estén disponibles.\n\nEjercicio: diseña un procedimiento de ensayo con pasos de validación."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Práctica: Matriz de permisos académicos",
+        "Construye una matriz de cuatro roles frente a seis operaciones académicas. Especifica para cada operación el recurso, la condición de acceso y una prueba positiva y negativa. Entrega una tabla y una justificación breve.",
+        100
+      ],
+      [
+        "Laboratorio: Pruebas de autorización",
+        "Prepara ocho casos de prueba de una API académica ficticia con identificadores de diversos cursos. Describe precondiciones, resultado esperado y evidencia. Utiliza solamente un ambiente de prueba autorizado.",
+        100
+      ],
+      [
+        "Proyecto: Plan de seguridad y continuidad",
+        "Presenta un plan de seguridad para una plataforma universitaria, con inventario, controles, registros, responsables y procedimiento de recuperación de una copia. Incluye criterios verificables de éxito.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Qué debe verificar el servidor al consultar una entrega?",
+        [
+          "Solo que el identificador sea numérico",
+          "Rol y relación autorizada con el recurso",
+          "El tamaño de la pantalla",
+          "El color del botón"
+        ],
+        1
+      ],
+      [
+        "¿Qué dato no debe almacenarse en una bitácora?",
+        [
+          "Fecha del evento",
+          "Tipo de acción",
+          "Contraseña en texto claro",
+          "Identificador del recurso"
+        ],
+        2
+      ],
+      [
+        "¿Dónde conviene probar una restauración?",
+        [
+          "En una copia aislada",
+          "Sobre la única base activa",
+          "En todos los teléfonos",
+          "En la consola del navegador"
+        ],
+        0
+      ],
+      [
+        "¿Qué distingue un escenario negativo?",
+        [
+          "Siempre retorna datos",
+          "Describe un resultado de acceso denegado esperado",
+          "No tiene precondiciones",
+          "Cambia contraseñas reales"
+        ],
+        1
+      ]
+    ]
+  },
+  {
+    "code": "CS-305",
+    "existing": true,
+    "title": "Desarrollo Full-Stack Responsivo",
+    "category": "Ingeniería Web",
+    "description": "Construcción de interfaces adaptables conectadas a servicios web.",
+    "modules": [
+      [
+        "Módulo complementario: Interfaces y formularios adaptables",
+        "Diseñar componentes, navegación y formularios para diferentes pantallas.",
+        [
+          [
+            "Diseño adaptable con Grid y Flexbox",
+            "El diseño adaptable distribuye contenido según el espacio disponible. Flexbox organiza elementos en una dirección; Grid permite definir filas y columnas. Combina tamaños relativos, minmax() y puntos de cambio para que la misma interfaz funcione en pantallas grandes y pequeñas.\n\nEjemplo: una cuadrícula de tarjetas de curso puede usar grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); así reduce el número de columnas cuando disminuye el espacio.\n\nEjercicio: implementa una lista de cuatro asignaturas y pruébala a 360, 768 y 1440 píxeles."
+          ],
+          [
+            "Formularios accesibles y validación",
+            "Cada campo debe tener una etiqueta asociada y un mensaje de error que explique cómo corregir el problema. La validación en el navegador mejora la experiencia, mientras el servidor valida de nuevo los datos antes de guardarlos. Los controles de teclado y los mensajes anunciados ayudan a personas que utilizan tecnologías de asistencia.\n\nEjemplo: un campo de correo con type=email y required ayuda a detectar una entrada incompleta; el servidor comprueba el tipo, formato y longitud.\n\nEjercicio: crea un formulario de matrícula con título, correo y selector de curso."
+          ]
+        ]
+      ],
+      [
+        "Módulo complementario: Integración de frontend y API",
+        "Consultar, mostrar y actualizar datos sin perder el estado de la interfaz.",
+        [
+          [
+            "Estados de carga, vacío y error",
+            "Una interfaz que consulta una API puede encontrarse cargando, con datos, vacía o en error. Cada estado requiere una representación clara. Evita dejar botones activos mientras una solicitud de escritura está pendiente y ofrece un mensaje cuando el guardado finaliza.\n\nEjemplo: al abrir Calificaciones, muestra un estado de carga; si no existen notas, explica que todavía no hay actividades calificadas. Si falla la conexión, ofrece volver a intentar.\n\nEjercicio: diseña los cuatro estados de una lista de tareas."
+          ],
+          [
+            "Consumo de JSON y persistencia de datos",
+            "La API intercambia representaciones estructuradas. El cliente envía una solicitud HTTP, interpreta el estado de respuesta y procesa únicamente los datos esperados. Al crear una actividad, conserva la información devuelta por el servidor y vuelve a cargar la lista para mostrar el resultado persistido.\n\nEjemplo: una respuesta 201 puede devolver el identificador de una actividad creada; una respuesta 400 explica un campo inválido.\n\nEjercicio: define los datos de un endpoint para consultar y crear recursos académicos."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Taller: Tarjetas de asignatura adaptables",
+        "Construye una página con seis tarjetas, progreso y botones accesibles. Incluye capturas a 390 y 1280 píxeles, además de una explicación de los cambios de distribución.",
+        100
+      ],
+      [
+        "Práctica: Formulario y estados de API",
+        "Implementa un formulario asociado a una API ficticia. Muestra carga, éxito, error y validación. Entrega código y una prueba de teclado.",
+        100
+      ],
+      [
+        "Proyecto integrador: Aula virtual responsiva",
+        "Diseña Inicio, Cursos y Calendario de un aula virtual. Aplica una paleta limitada, navegación móvil y consumo de JSON. Documenta cinco pruebas funcionales.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Qué herramienta CSS organiza filas y columnas?",
+        [
+          "Grid",
+          "JSON",
+          "SQL",
+          "HTTP"
+        ],
+        0
+      ],
+      [
+        "¿Qué etiqueta indica el nombre accesible de un input?",
+        [
+          "div",
+          "label",
+          "canvas",
+          "hr"
+        ],
+        1
+      ],
+      [
+        "¿Qué código HTTP suele indicar creación exitosa?",
+        [
+          "404",
+          "500",
+          "201",
+          "302"
+        ],
+        2
+      ],
+      [
+        "¿Qué debe aparecer cuando una lista no contiene registros?",
+        [
+          "Un mensaje que explique el estado vacío",
+          "Datos inventados",
+          "Un formulario bloqueado",
+          "Una excepción sin tratar"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "code": "SEC-210",
+    "existing": true,
+    "title": "Criptografía Aplicada y Auditoría",
+    "category": "Ciberseguridad",
+    "description": "Conceptos criptográficos, identidad y trazabilidad en sistemas de información.",
+    "modules": [
+      [
+        "Unidad 1: Fundamentos de protección de información",
+        "Distinguir mecanismos de confidencialidad, integridad y autenticación.",
+        [
+          [
+            "Cifrado, huellas y firmas",
+            "El cifrado transforma información mediante una clave para proteger su confidencialidad. Una función hash genera una huella de longitud fija que permite verificar integridad; no se utiliza para recuperar el mensaje original. Una firma digital permite comprobar la procedencia y la integridad de una representación firmada.\n\nEjemplo: al descargar un recurso, comparar su huella con la registrada permite detectar una modificación. El cifrado protege el contenido cuando solo ciertas personas deben leerlo.\n\nEjercicio: clasifica seis situaciones académicas según confidencialidad, integridad o autenticación."
+          ],
+          [
+            "Gestión de claves y autenticación multifactor",
+            "Una clave necesita un ciclo de vida: generación, almacenamiento, uso, rotación y retiro. La autenticación multifactor combina mecanismos que pertenecen a categorías distintas, como algo que se conoce y algo que se posee. Mantener separados estos mecanismos reduce la dependencia de una contraseña única.\n\nEjemplo: al iniciar sesión, la contraseña se complementa con un código temporal obtenido de un autenticador. Los códigos de recuperación deben estar protegidos.\n\nEjercicio: construye un esquema conceptual del ciclo de vida de una clave y dos escenarios de recuperación."
+          ]
+        ]
+      ],
+      [
+        "Unidad 2: Evidencia y auditoría",
+        "Interpretar registros de sistemas y evaluar controles de forma trazable.",
+        [
+          [
+            "Lectura de registros de auditoría",
+            "Durante una auditoría interesa relacionar eventos con usuarios y recursos de acuerdo con el alcance autorizado. Las fechas, acciones y resultados permiten ordenar una secuencia. Los registros que contienen información personal requieren permisos restringidos y una política de conservación definida.\n\nEjemplo: una serie de cambios de roles y revocaciones permite identificar qué operaciones ocurrieron y cuándo.\n\nEjercicio: crea una línea de tiempo con seis eventos ficticios y escribe tres preguntas de revisión."
+          ],
+          [
+            "Evaluación de controles y evidencias",
+            "Un control describe una medida que reduce un riesgo. La evidencia demuestra su comportamiento mediante una prueba, un documento o una observación verificable. Una conclusión de auditoría debe explicar la prueba realizada y cualquier limitación de alcance.\n\nEjemplo: para comprobar el cierre de sesión, inicia sesión con una cuenta ficticia, cierra sesión y verifica que la ruta protegida vuelva a requerir autenticación.\n\nEjercicio: redacta dos controles, su procedimiento de comprobación y el resultado esperado."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Taller: Clasificación de mecanismos criptográficos",
+        "Compara cifrado, funciones hash y firmas mediante un cuadro con finalidad, ejemplo y limitaciones. Justifica qué mecanismo usarías para verificar integridad de un archivo.",
+        100
+      ],
+      [
+        "Laboratorio: Cronología de auditoría",
+        "A partir de seis eventos ficticios, ordena la cronología, identifica anomalías y redacta preguntas de seguimiento. Entrega una tabla sin contraseñas ni secretos.",
+        100
+      ],
+      [
+        "Informe: Evaluación de controles",
+        "Diseña una verificación de autenticación y revocación de sesiones para un aula virtual de prueba. Incluye alcance, evidencia esperada, resultado y recomendaciones.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Qué mecanismo permite comparar la integridad de un archivo?",
+        [
+          "Una huella hash",
+          "Un color",
+          "Una matrícula",
+          "Una dirección postal"
+        ],
+        0
+      ],
+      [
+        "¿Qué protege principalmente el cifrado reversible?",
+        [
+          "El tamaño del archivo",
+          "La confidencialidad",
+          "La fecha de entrega",
+          "El formato de la interfaz"
+        ],
+        1
+      ],
+      [
+        "¿Qué combina MFA?",
+        [
+          "Dos nombres de usuario",
+          "Dos bases iguales",
+          "Factores de categorías distintas",
+          "Dos etiquetas HTML"
+        ],
+        2
+      ],
+      [
+        "¿Qué debe incluir una evidencia de auditoría?",
+        [
+          "Un resultado verificable",
+          "Contraseñas reales",
+          "Datos inventados presentados como hechos",
+          "Una única opinión"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "code": "PROG-101",
+    "title": "Fundamentos de Programación en Python",
+    "category": "Programación",
+    "teacher": "Ing. Martín Andrade",
+    "teacherEmail": "martin.andrade",
+    "description": "Introduce algoritmos, estructuras de datos básicas, funciones y resolución de problemas mediante Python.",
+    "modules": [
+      [
+        "Unidad 1: Algoritmos y estructuras de control",
+        "Formular problemas y representarlos mediante instrucciones.",
+        [
+          [
+            "Variables, tipos y expresiones",
+            "Un programa procesa información siguiendo instrucciones. Una variable conserva una referencia a un valor; los tipos básicos de Python incluyen int, float, str y bool. Las expresiones combinan operadores y valores para calcular resultados.\n\nEjemplo: precio = 12.50; unidades = 4; total = precio * unidades. El resultado es 50.0.\n\nEjercicio: escribe un programa que reciba el número de horas de estudio de tres días, calcule la suma y muestre el promedio."
+          ],
+          [
+            "Decisiones y repeticiones",
+            "Las estructuras if, elif y else permiten ejecutar bloques según condiciones. Un bucle for recorre elementos de una secuencia; while repite instrucciones mientras una condición sea verdadera. La indentación delimita los bloques en Python.\n\nEjemplo: para contar estudiantes con notas mayores o iguales a 70, recorre una lista y aumenta un contador cuando la condición se cumple.\n\nEjercicio: calcula cuántos números de una lista son positivos, negativos o cero."
+          ]
+        ]
+      ],
+      [
+        "Unidad 2: Funciones y colecciones",
+        "Organizar problemas en funciones reutilizables y colecciones.",
+        [
+          [
+            "Listas y diccionarios",
+            "Una lista representa una secuencia ordenada. Un diccionario asocia claves con valores. Para una agenda de cursos, una lista puede guardar nombres de materias y un diccionario puede asociar códigos con sus descripciones.\n\nEjemplo: notas = {'Ana': 92, 'Luis': 80}; notas['Ana'] devuelve 92.\n\nEjercicio: construye un diccionario de cinco materias, imprime los códigos y calcula un resumen de sus créditos."
+          ],
+          [
+            "Funciones y pruebas pequeñas",
+            "Una función agrupa una tarea con nombre, parámetros y un valor de retorno. Define entradas esperadas y prueba casos normales y extremos. Una prueba sencilla compara el resultado de una función con un valor conocido.\n\nEjemplo: def promedio(a, b): return (a + b) / 2. La llamada promedio(80, 100) debe retornar 90.\n\nEjercicio: implementa una función para calcular promedio y otra que clasifique el resultado de acuerdo con una escala definida."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Taller de algoritmos y variables",
+        "Diseña un algoritmo que convierta horas y minutos de estudio en minutos totales. Implementa tres ejemplos y verifica manualmente los resultados.",
+        100
+      ],
+      [
+        "Laboratorio de listas y funciones",
+        "Desarrolla un programa que reciba las notas de cinco estudiantes, calcule su promedio y cuente los aprobados. Incluye funciones y tres pruebas.",
+        100
+      ],
+      [
+        "Proyecto: Registro académico básico",
+        "Implementa en Python un menú de consola para agregar, buscar y listar estudiantes y notas utilizando listas o diccionarios. Incluye instrucciones de ejecución.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Qué tipo representa verdadero o falso?",
+        [
+          "bool",
+          "str",
+          "float",
+          "list"
+        ],
+        0
+      ],
+      [
+        "¿Qué estructura evalúa una condición?",
+        [
+          "print",
+          "if",
+          "import",
+          "def"
+        ],
+        1
+      ],
+      [
+        "¿Qué colección asocia claves con valores?",
+        [
+          "float",
+          "str",
+          "dict",
+          "bool"
+        ],
+        2
+      ],
+      [
+        "¿Qué devuelve promedio(80,100) en el ejemplo?",
+        [
+          "80",
+          "100",
+          "180",
+          "90"
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "code": "BD-220",
+    "title": "Bases de Datos y SQL",
+    "category": "Bases de Datos",
+    "teacher": "Ing. Ana Lucía Mera",
+    "teacherEmail": "ana.mera",
+    "description": "Modelado relacional, SQL, integridad de datos y consultas aplicadas a sistemas académicos.",
+    "modules": [
+      [
+        "Unidad 1: Modelo relacional",
+        "Reconocer entidades, atributos y relaciones en un diseño consistente.",
+        [
+          [
+            "Entidades, claves y relaciones",
+            "Una base relacional organiza información en tablas. La clave primaria identifica cada fila; una clave foránea vincula una tabla con otra. Una relación muchos a muchos puede representarse con una tabla intermedia.\n\nEjemplo: Estudiante y Curso se relacionan mediante Matrícula, cuya combinación de curso_id y estudiante_id debe ser única.\n\nEjercicio: modela un sistema de biblioteca con Libro, Autor, Usuario y Préstamo. Identifica claves y cardinalidades."
+          ],
+          [
+            "Normalización y restricciones",
+            "La normalización ayuda a reducir duplicación y anomalías de inserción, actualización o eliminación. Las restricciones NOT NULL, UNIQUE, CHECK y las claves foráneas permiten definir reglas que la base debe preservar.\n\nEjemplo: guardar el nombre del profesor en todas las filas de matrículas produce duplicación. Una tabla Profesores y una referencia desde Cursos evita repetir ese atributo.\n\nEjercicio: divide una tabla desnormalizada de ventas en tablas relacionadas y justifica las restricciones."
+          ]
+        ]
+      ],
+      [
+        "Unidad 2: Consultas y transacciones",
+        "Consultar datos y aplicar cambios consistentes.",
+        [
+          [
+            "Consultas SELECT, JOIN y agregaciones",
+            "SELECT recupera columnas y WHERE filtra filas. JOIN relaciona tablas mediante criterios comunes. GROUP BY agrupa resultados para calcular COUNT, SUM o AVG. Elige las columnas necesarias para cada consulta y valida la salida con datos pequeños.\n\nEjemplo: unir estudiantes con matrículas permite contar cuántas asignaturas tiene cada estudiante usando COUNT y GROUP BY.\n\nEjercicio: escribe consultas para contar libros prestados, identificar préstamos vigentes y agruparlos por usuario."
+          ],
+          [
+            "Transacciones e integridad de datos",
+            "Una transacción coordina operaciones para que sus cambios se confirmen juntos o se reviertan si ocurre un fallo. En SQL Server, BEGIN TRANSACTION abre la transacción, COMMIT confirma y ROLLBACK revierte. Los parámetros separan datos recibidos del texto de una consulta.\n\nEjemplo: al realizar una matrícula, verifica una relación existente, inserta la fila y conserva la unicidad dentro de la operación.\n\nEjercicio: escribe un procedimiento para registrar un préstamo sin duplicar préstamos activos."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Taller: Diagrama entidad-relación",
+        "Dibuja el modelo de una biblioteca universitaria con al menos cinco entidades. Define claves primarias, foráneas y cardinalidades.",
+        100
+      ],
+      [
+        "Laboratorio SQL: Consultas académicas",
+        "Escribe cinco consultas que utilicen SELECT, JOIN, COUNT y GROUP BY sobre un esquema ficticio de cursos, usuarios y matrículas. Incluye resultados esperados.",
+        100
+      ],
+      [
+        "Proyecto: Base relacional de matrículas",
+        "Implementa tablas y restricciones para gestionar materias, docentes y estudiantes. Agrega datos ficticios, transacciones y un informe de asistencia.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Qué identifica de forma única una fila?",
+        [
+          "Clave primaria",
+          "Color de tabla",
+          "Nombre del servidor",
+          "Campo repetido"
+        ],
+        0
+      ],
+      [
+        "¿Qué estructura representa una relación muchos a muchos?",
+        [
+          "Una sola columna de texto",
+          "Tabla intermedia",
+          "Una vista sin relación",
+          "Una contraseña"
+        ],
+        1
+      ],
+      [
+        "¿Qué instrucción agrupa registros?",
+        [
+          "DROP",
+          "INSERT",
+          "GROUP BY",
+          "CREATE"
+        ],
+        2
+      ],
+      [
+        "¿Qué operación revierte una transacción?",
+        [
+          "SELECT",
+          "COMMIT",
+          "ALTER",
+          "ROLLBACK"
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "code": "MAT-201",
+    "title": "Matemática Discreta y Lógica",
+    "category": "Matemáticas",
+    "teacher": "Mgs. Elena Cárdenas",
+    "teacherEmail": "elena.cardenas",
+    "description": "Lógica proposicional, conjuntos, relaciones, conteo y grafos para informática.",
+    "modules": [
+      [
+        "Unidad 1: Lógica y conjuntos",
+        "Expresar condiciones y operaciones mediante notación matemática.",
+        [
+          [
+            "Proposiciones y tablas de verdad",
+            "Una proposición puede ser verdadera o falsa. Las operaciones lógicas incluyen conjunción (y), disyunción (o) y negación. Una tabla de verdad enumera todas las combinaciones de valores para verificar una expresión.\n\nEjemplo: si P representa que un estudiante está matriculado y Q que la asignatura está activa, P y Q es verdadero únicamente cuando ambas condiciones se cumplen.\n\nEjercicio: construye la tabla de verdad de (P y Q) o no P."
+          ],
+          [
+            "Conjuntos, relaciones y funciones",
+            "Un conjunto contiene elementos sin repetición. La unión reúne los elementos de ambos conjuntos y la intersección conserva los comunes. Una función asigna a cada elemento de su dominio exactamente un elemento del codominio.\n\nEjemplo: los estudiantes matriculados en Programación forman el conjunto A y los de Bases de Datos el conjunto B. A intersección B identifica a quienes cursan ambas.\n\nEjercicio: calcula unión, intersección y diferencia de dos conjuntos de cinco elementos."
+          ]
+        ]
+      ],
+      [
+        "Unidad 2: Conteo y grafos",
+        "Aplicar conteo elemental y modelar relaciones como grafos.",
+        [
+          [
+            "Principios de conteo",
+            "Los problemas de conteo se pueden resolver con el principio de suma para opciones excluyentes y el principio multiplicativo para etapas sucesivas. Las permutaciones distinguen orden; las combinaciones seleccionan elementos sin importar su orden.\n\nEjemplo: si hay tres horarios y dos modalidades, existen 3 × 2 = 6 combinaciones de horario y modalidad.\n\nEjercicio: cuenta cuántos grupos de dos personas se pueden formar entre cinco estudiantes."
+          ],
+          [
+            "Introducción a grafos",
+            "Un grafo se compone de vértices y aristas. Puede representar rutas, dependencias entre cursos o conexiones de red. El grado de un vértice cuenta sus conexiones. En un grafo dirigido, las aristas tienen orientación.\n\nEjemplo: si Programación I es requisito de Programación II, crea una arista dirigida del primer curso al segundo.\n\nEjercicio: modela cinco asignaturas y sus prerrequisitos, e identifica un orden posible de estudio."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Taller: Lógica proposicional",
+        "Resuelve cinco expresiones lógicas mediante tablas de verdad y explica dos aplicaciones en programación.",
+        100
+      ],
+      [
+        "Práctica de conjuntos y conteo",
+        "Resuelve problemas de unión, intersección y combinatoria con conjuntos de estudiantes y grupos de trabajo. Muestra tus cálculos.",
+        100
+      ],
+      [
+        "Proyecto: Grafo de prerrequisitos",
+        "Representa ocho materias como un grafo dirigido, identifica dependencias y propone un orden válido de estudio.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Cuándo es verdadera una conjunción P y Q?",
+        [
+          "Cuando P es falsa",
+          "Cuando ambas son verdaderas",
+          "Cuando solo Q es falsa",
+          "Siempre"
+        ],
+        1
+      ],
+      [
+        "¿Qué conserva la intersección?",
+        [
+          "Todos los elementos sin distinción",
+          "Los elementos que no aparecen",
+          "Los elementos comunes",
+          "El orden de ingreso"
+        ],
+        2
+      ],
+      [
+        "¿Cuántas opciones resultan de tres horarios y dos modalidades?",
+        [
+          "6",
+          "5",
+          "2",
+          "9"
+        ],
+        0
+      ],
+      [
+        "¿Qué representa una arista dirigida?",
+        [
+          "Un punto sin conexión",
+          "Una conexión con dirección",
+          "Una tabla SQL",
+          "Una variable"
+        ],
+        1
+      ]
+    ]
+  },
+  {
+    "code": "RED-230",
+    "title": "Redes y Sistemas Operativos",
+    "category": "Infraestructura y Redes",
+    "teacher": "Ing. Diego Salazar",
+    "teacherEmail": "diego.salazar",
+    "description": "Fundamentos de comunicación digital, direccionamiento, procesos, servicios y administración básica.",
+    "modules": [
+      [
+        "Unidad 1: Redes e intercambio de información",
+        "Comprender la comunicación entre sistemas y servicios.",
+        [
+          [
+            "Modelo cliente-servidor",
+            "Un cliente solicita recursos y un servidor responde mediante protocolos acordados. En un aula virtual, el navegador solicita HTML, estilos, scripts y datos a la aplicación. La persistencia puede residir en un servidor de base de datos conectado al backend.\n\nEjemplo: al navegar a una dirección HTTPS, el cliente solicita una página y recibe una respuesta con estado HTTP y contenido.\n\nEjercicio: dibuja la comunicación entre navegador, aplicación y base de datos y escribe qué datos intercambia cada componente."
+          ],
+          [
+            "Direccionamiento y resolución de nombres",
+            "Una dirección IP identifica una interfaz de red dentro del contexto de enrutamiento. Los puertos identifican servicios de transporte. DNS permite mapear nombres de dominio a direcciones. Las redes locales y remotas se conectan mediante dispositivos y reglas de encaminamiento.\n\nEjemplo: un servidor web puede escuchar en un puerto y una base de datos en otro. El dominio facilita que las personas localicen el servicio.\n\nEjercicio: describe qué ocurre al escribir el nombre de un sitio en un navegador, desde DNS hasta la respuesta."
+          ]
+        ]
+      ],
+      [
+        "Unidad 2: Sistemas operativos y servicios",
+        "Relacionar procesos, archivos y recursos del sistema.",
+        [
+          [
+            "Procesos, memoria y almacenamiento",
+            "Un proceso es una instancia de un programa en ejecución. El sistema operativo distribuye recursos como CPU, memoria y acceso a archivos. Los procesos pueden ejecutar tareas concurrentes y deben gestionar correctamente sus recursos.\n\nEjemplo: un servidor web atiende varias solicitudes mediante hilos o procesos, mientras el sistema administra memoria y conexiones.\n\nEjercicio: registra procesos de un entorno de laboratorio y clasifícalos por función."
+          ],
+          [
+            "Disponibilidad y diagnóstico de servicios",
+            "El diagnóstico debe comenzar con síntomas observables. Comprueba si el proceso está activo, si escucha en el puerto esperado y si sus dependencias responden. Distingue un error de red, un problema de aplicación y una falla de base de datos.\n\nEjemplo: si una página carga pero no muestra cursos, verifica el estado de la API y la conexión de datos antes de modificar el frontend.\n\nEjercicio: diseña una lista de comprobación para un servicio de laboratorio inactivo."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Práctica: Diagrama cliente-servidor",
+        "Representa un sistema de tres componentes y describe protocolos, puertos conceptuales y flujo de datos. Incluye un escenario de error.",
+        100
+      ],
+      [
+        "Taller: Procesos y recursos",
+        "Selecciona cinco procesos de un equipo de laboratorio, clasifica su función y explica el uso de CPU y memoria. Evita modificar servicios del sistema.",
+        100
+      ],
+      [
+        "Proyecto: Manual de diagnóstico de servicios",
+        "Crea un manual con pasos para investigar problemas de DNS, HTTP, aplicación y base de datos en un entorno de pruebas.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Qué sistema traduce nombres de dominio?",
+        [
+          "Git",
+          "DNS",
+          "SQL",
+          "CSS"
+        ],
+        1
+      ],
+      [
+        "¿Qué programa realiza solicitudes en el modelo web?",
+        [
+          "Cliente",
+          "Impresora",
+          "Fuente tipográfica",
+          "Tabla"
+        ],
+        0
+      ],
+      [
+        "¿Qué identifica un puerto?",
+        [
+          "Una materia",
+          "Un estudiante",
+          "Un servicio de transporte",
+          "Un color"
+        ],
+        2
+      ],
+      [
+        "¿Qué conviene comprobar primero ante una falla?",
+        [
+          "Cambiar todos los archivos",
+          "Eliminar la base",
+          "Ignorar el error",
+          "Los síntomas y el estado del servicio"
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "code": "IS-310",
+    "title": "Ingeniería de Software y Gestión de Proyectos",
+    "category": "Ingeniería de Software",
+    "teacher": "Mgs. Mariana Torres",
+    "teacherEmail": "mariana.torres",
+    "description": "Requisitos, diseño, gestión iterativa, calidad y seguimiento de proyectos tecnológicos.",
+    "modules": [
+      [
+        "Unidad 1: Requisitos y planificación",
+        "Convertir necesidades en entregables verificables.",
+        [
+          [
+            "Historias de usuario y criterios de aceptación",
+            "Una historia describe una necesidad desde la perspectiva de una persona usuaria. Los criterios de aceptación establecen condiciones observables que permiten comprobar su cumplimiento. Prioriza historias según impacto, dependencia y esfuerzo.\n\nEjemplo: como estudiante quiero consultar mis calificaciones para conocer mi avance. Un criterio es que solamente aparezcan asignaturas en las que estoy matriculado.\n\nEjercicio: redacta cinco historias para una biblioteca digital con al menos dos criterios por historia."
+          ],
+          [
+            "Alcance, riesgos y planificación iterativa",
+            "El alcance define qué resultados debe alcanzar una entrega. Una planificación iterativa divide el trabajo en incrementos con retroalimentación. Identifica riesgos, responsables, dependencias y decisiones para evitar que las tareas pierdan relación con el objetivo.\n\nEjemplo: una primera versión de un aula virtual puede incluir acceso y cursos antes de construir evaluaciones y tutorías.\n\nEjercicio: prioriza ocho funcionalidades y organiza dos iteraciones."
+          ]
+        ]
+      ],
+      [
+        "Unidad 2: Calidad y entrega",
+        "Crear evidencia de funcionamiento y mantener versiones revisables.",
+        [
+          [
+            "Pruebas unitarias, integradas y de aceptación",
+            "Las pruebas unitarias verifican componentes pequeños. Las integradas comprueban la interacción entre componentes, como una API con su base de datos. Las de aceptación revisan tareas completas desde la perspectiva de las personas usuarias.\n\nEjemplo: una prueba unitaria valida una operación de promedio y una integración verifica que una nota se guarde y se pueda consultar.\n\nEjercicio: define al menos un escenario de cada tipo para un sistema de matrículas."
+          ],
+          [
+            "Control de versiones y entrega continua",
+            "El control de versiones registra cambios de forma identificable. Una revisión de código comprueba objetivos, alcance y riesgos. Las verificaciones automatizadas pueden repetir tareas de calidad antes de liberar una versión. Conserva un historial de decisiones y procedimientos de recuperación.\n\nEjemplo: una versión incorpora el módulo de tutorías y registra el cambio de esquema, pruebas y fecha de publicación.\n\nEjercicio: escribe una lista de verificación para liberar una actualización."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Taller: Historias de usuario del LMS",
+        "Redacta ocho historias con criterios de aceptación para estudiantes, docentes y administración. Priorízalas y justifica tus primeras tres.",
+        100
+      ],
+      [
+        "Práctica: Plan de pruebas",
+        "Crea una matriz de diez escenarios unitarios, integrados y de aceptación. Incluye precondición y resultado esperado.",
+        100
+      ],
+      [
+        "Proyecto: Plan de entrega de un módulo",
+        "Presenta un plan con objetivo, alcance, riesgos, tareas, evidencia, revisión y recuperación de una versión ficticia.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Qué establece un criterio de aceptación?",
+        [
+          "Una condición verificable de cumplimiento",
+          "Un color fijo",
+          "Un nombre de carpeta",
+          "El precio del equipo"
+        ],
+        0
+      ],
+      [
+        "¿Qué prueba comprueba interacción entre API y base?",
+        [
+          "Prueba manual de ortografía",
+          "Prueba unitaria aislada",
+          "Prueba integrada",
+          "Prueba de impresión"
+        ],
+        2
+      ],
+      [
+        "¿Qué permite el control de versiones?",
+        [
+          "Ocultar todos los cambios",
+          "Registrar cambios identificables",
+          "Desactivar las pruebas",
+          "Eliminar el código"
+        ],
+        1
+      ],
+      [
+        "¿Qué debe incluir una entrega?",
+        [
+          "Solo una fecha",
+          "Solo una captura",
+          "Una lista de nombres",
+          "Evidencia y criterios verificables"
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "code": "UX-215",
+    "title": "Experiencia de Usuario y Accesibilidad Digital",
+    "category": "Diseño de interfaces",
+    "teacher": "Mgs. Sofía Jaramillo",
+    "teacherEmail": "sofia.jaramillo",
+    "description": "Diseño centrado en tareas, prototipos, accesibilidad y evaluación de interfaces digitales.",
+    "modules": [
+      [
+        "Unidad 1: Diseño centrado en tareas",
+        "Entender necesidades, estructura y patrones de interacción.",
+        [
+          [
+            "Escenarios y recorridos de usuario",
+            "Un escenario describe una situación, un objetivo y los pasos que realiza una persona. En una plataforma académica se analizan tareas como revisar notas, abrir materias o enviar una actividad. Identifica dudas, interrupciones y oportunidades de simplificación.\n\nEjemplo: un estudiante entra desde el teléfono para encontrar la próxima entrega. El recorrido debe permitir hacerlo con pocos pasos y señales claras.\n\nEjercicio: documenta el recorrido de una persona que solicita una tutoría."
+          ],
+          [
+            "Jerarquía visual, color y consistencia",
+            "La jerarquía visual ayuda a distinguir información principal, secundaria y acciones. La tipografía, tamaños, espaciado y color apoyan la lectura. Mantén una paleta reducida, patrones coherentes y etiquetas que expliquen la acción.\n\nEjemplo: los botones primarios se presentan de la misma manera en cursos y biblioteca. Los mensajes de error incluyen texto comprensible.\n\nEjercicio: diseña una pantalla de dashboard con tarjetas y una única acción principal por sección."
+          ]
+        ]
+      ],
+      [
+        "Unidad 2: Accesibilidad y validación",
+        "Mejorar el uso con teclado, dispositivos móviles y retroalimentación.",
+        [
+          [
+            "Teclado y enfoque visible",
+            "Las personas pueden navegar con teclado, controles táctiles o tecnologías de asistencia. Los elementos interactivos deben ser alcanzables y el foco debe ser perceptible. Las etiquetas de botones y formularios tienen que describir su propósito.\n\nEjemplo: un diálogo de confirmación recibe foco y permite cerrarse con el teclado; al cerrarse, el foco vuelve a la acción de origen.\n\nEjercicio: revisa el recorrido de teclado de una pantalla ficticia y documenta obstáculos."
+          ],
+          [
+            "Evaluación de usabilidad con tareas",
+            "Una evaluación observa cómo personas representativas completan tareas sin instrucciones innecesarias. Registra éxito, tiempo, dificultades y comentarios. Evalúa hallazgos por impacto y transforma los problemas observados en mejoras comprobables.\n\nEjemplo: pedir a una persona que busque una materia y envíe un mensaje permite detectar si entiende el menú y los estados de confirmación.\n\nEjercicio: redacta un protocolo de tres tareas y una plantilla de observaciones."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Taller: Mapa de experiencia estudiantil",
+        "Representa los pasos desde el inicio de sesión hasta la entrega de una actividad. Identifica tres dificultades y propón mejoras.",
+        100
+      ],
+      [
+        "Práctica: Revisión de teclado y móvil",
+        "Revisa cinco pantallas de un prototipo con teclado y a 390 píxeles. Registra barreras, capturas y cambios propuestos.",
+        100
+      ],
+      [
+        "Proyecto: Prototipo accesible de biblioteca",
+        "Diseña una biblioteca con búsqueda, filtros y enfoque visible. Realiza tres tareas de usabilidad con participantes ficticios descritos como escenarios y criterios de aceptación.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Qué describe un recorrido de usuario?",
+        [
+          "Los pasos para alcanzar un objetivo",
+          "El número de líneas SQL",
+          "El precio de hosting",
+          "La marca de teléfono"
+        ],
+        0
+      ],
+      [
+        "¿Qué ayuda a navegar con teclado?",
+        [
+          "Ocultar los bordes de enfoque",
+          "Enfoque visible en controles",
+          "Usar solo color",
+          "Quitar etiquetas"
+        ],
+        1
+      ],
+      [
+        "¿Qué se mide al evaluar una tarea?",
+        [
+          "La opinión del servidor",
+          "El código postal",
+          "Éxito, dificultades y tiempo",
+          "El tamaño del archivo CSS"
+        ],
+        2
+      ],
+      [
+        "¿Qué aporta una jerarquía visual coherente?",
+        [
+          "Más contraseñas",
+          "Menos contenido disponible",
+          "Más servidores",
+          "Claridad en la lectura y las acciones"
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "code": "DAT-330",
+    "title": "Análisis de Datos y Visualización",
+    "category": "Ciencia de Datos",
+    "teacher": "Ing. Ana Lucía Mera",
+    "teacherEmail": "ana.mera",
+    "description": "Preparación, análisis descriptivo e interpretación de datos mediante métricas y gráficos.",
+    "modules": [
+      [
+        "Unidad 1: Calidad y análisis descriptivo",
+        "Identificar tipos de datos y resumir información con métricas.",
+        [
+          [
+            "Datos tabulares y calidad",
+            "Un conjunto tabular organiza observaciones en filas y variables en columnas. Evalúa tipos, valores ausentes, duplicados y rangos plausibles antes de analizar. Documenta cualquier transformación para que otra persona pueda repetirla.\n\nEjemplo: una tabla de asistencias puede contener estudiante, fecha y estado; fechas inválidas o registros repetidos necesitan revisión.\n\nEjercicio: crea cinco registros ficticios de asistencia con dos problemas de calidad y describe cómo corregirlos."
+          ],
+          [
+            "Medidas de tendencia central y dispersión",
+            "La media suma valores y los divide por la cantidad de observaciones. La mediana es el valor central de los datos ordenados y puede ser útil cuando existen valores extremos. El rango es la diferencia entre máximo y mínimo. Reporta el contexto, las unidades y el tamaño de muestra.\n\nEjemplo: para las notas 70, 80 y 90, la media es 80 y el rango es 20.\n\nEjercicio: calcula media, mediana y rango de siete notas ficticias."
+          ]
+        ]
+      ],
+      [
+        "Unidad 2: Visualización e interpretación",
+        "Elegir gráficos adecuados y comunicar resultados con contexto.",
+        [
+          [
+            "Gráficos para comparar y explorar",
+            "Un gráfico de barras permite comparar categorías, uno de líneas muestra cambios en una secuencia temporal y una dispersión explora relaciones entre dos variables numéricas. Los títulos y ejes deben indicar unidades y significado.\n\nEjemplo: mostrar número de entregas por materia mediante barras y actividad semanal mediante una línea.\n\nEjercicio: elige gráficos para notas promedio, asistencia semanal y relación entre horas de estudio y nota."
+          ],
+          [
+            "Comunicar resultados sin confundir causalidad",
+            "Una asociación observada entre variables no establece por sí sola que una cause la otra. Describe el conjunto de datos, sus limitaciones y los patrones observados; evita generalizar a poblaciones no representadas. Cuando los datos son personales, usa agregados y controla el acceso a registros individuales.\n\nEjemplo: un curso con más asistencia podría presentar mayor promedio, pero pueden intervenir otros factores.\n\nEjercicio: redacta un informe descriptivo con dos conclusiones y dos limitaciones."
+          ]
+        ]
+      ]
+    ],
+    "assignments": [
+      [
+        "Taller: Limpiar un conjunto académico",
+        "Crea una tabla de 20 registros ficticios de notas y asistencias. Identifica duplicados, valores ausentes y rangos inválidos. Entrega una versión limpia y documentación.",
+        100
+      ],
+      [
+        "Práctica: Visualizar asistencia y calificaciones",
+        "Calcula media y mediana de notas por materia y representa asistencia por semana. Incluye títulos, unidades e interpretación breve.",
+        100
+      ],
+      [
+        "Proyecto: Informe de indicadores académicos",
+        "Construye un informe con tres indicadores agregados, tres gráficos y un análisis de limitaciones, usando exclusivamente datos ficticios.",
+        100
+      ]
+    ],
+    "quiz": [
+      [
+        "¿Qué medida corresponde al valor central ordenado?",
+        [
+          "Media",
+          "Mediana",
+          "Rango",
+          "Frecuencia acumulada"
+        ],
+        1
+      ],
+      [
+        "¿Cuál es la media de 70,80 y 90?",
+        [
+          "70",
+          "90",
+          "80",
+          "240"
+        ],
+        2
+      ],
+      [
+        "¿Qué gráfico es adecuado para comparar categorías?",
+        [
+          "Barras",
+          "Mapa sin leyenda",
+          "Texto sin datos",
+          "Una tabla vacía"
+        ],
+        0
+      ],
+      [
+        "¿Una asociación estadística demuestra causalidad automáticamente?",
+        [
+          "Siempre",
+          "Solo si el gráfico es grande",
+          "Sí, cuando la media es alta",
+          "No; requiere evidencia adicional"
+        ],
+        3
+      ]
+    ]
+  }
+]
