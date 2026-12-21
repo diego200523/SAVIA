@@ -1,0 +1,85 @@
+name: SAVIA quality and integration
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: savia
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m compileall -q .
+      - run: ruff check --select E9,F63,F7,F82 .
+      - run: ruff format --check .
+      - run: node --input-type=module --check < static/savia.js
+      - run: node --check verify_browser.cjs
+      - run: python check_workspace.py
+      - run: pip-audit -r requirements.lock --disable-pip --no-deps
+  integration:
+    runs-on: ubuntu-24.04
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: 'Y'
+          MSSQL_PID: Developer
+          MSSQL_SA_PASSWORD: 'SaviaFixture2026!OnlyCI'
+        ports:
+          - 1433:1433
+    defaults:
+      run:
+        working-directory: savia
+    env:
+      SAVIA_TEST_SQL_CONNECTION: 'Driver={ODBC Driver 18 for SQL Server};Server=127.0.0.1,1433;UID=sa;PWD=SaviaFixture2026!OnlyCI;Encrypt=yes;TrustServerCertificate=yes'
+      SAVIA_PDF_SCAN_ENGINE: clamav
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install SQL Server client and scanner
+        run: |
+          curl -fsSL https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb -o /tmp/microsoft-prod.deb
+          sudo dpkg -i /tmp/microsoft-prod.deb
+          sudo apt-get update
+          sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18 clamav
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: python -m pip install -r requirements.lock
+      - name: Wait for SQL Server
+        run: |
+          python - <<'PY'
+          import os,time,pyodbc
+          for attempt in range(40):
+              try:
+                  pyodbc.connect(os.environ["SAVIA_TEST_SQL_CONNECTION"]+";Database=master",timeout=3).close()
+                  break
+              except pyodbc.Error:
+                  time.sleep(3)
+          else:
+              raise SystemExit("SQL Server did not start")
+          PY
+      - run: python verify_phase2.py
+      - run: python verify_phase3.py
+      - run: python verify_phase4.py
+      - name: Verify accessibility and academic modules
+        env:
+          SAVIA_PLAYWRIGHT_MODULE: ${{ github.workspace }}/savia/node_modules/playwright
+        run: python verify_phase67.py
